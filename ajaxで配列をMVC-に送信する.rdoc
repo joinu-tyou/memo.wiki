@@ -1,0 +1,47 @@
+$('#').on("click", function () {
+                debugger;
+                $.ajax({
+                    type: 'post',
+                    dataType: 'json',
+                    url: url,
+                    data: {
+                        files:
+                        [{
+                            ProductCode: 1,
+                            OrderQuantity: 1,
+                            SpecCode: 1 /* 仕様コード */
+                        },
+                        {
+                            ProductCode: 2,
+                            OrderQuantity: 2,
+                            SpecCode: 2 /* 仕様コード */
+                        }]
+                        },
+                    success: function (data) {
+                        if (data.result == 'OK') {
+                            // 買い物かごを再描画する
+                            ResetCart();
+                        }
+                        else {
+                            $.notifyBar({
+                                html: data.message
+                            });
+                        }
+                    },
+                    error: function (response) {
+                        // TODO エラー処理の仕様？
+                    }
+                });
+            });
+
+        public ActionResult url(CartProductModel[] files)
+        {
+
+            var o = new
+            {
+                Result = "OK",
+                Message = "商品を買い物かごに追加しました。"
+
+            };
+            return Json(o);
+        }
